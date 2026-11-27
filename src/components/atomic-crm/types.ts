@@ -113,7 +113,6 @@ export type ContactNote = {
   date: string;
   sales_id: Identifier;
   status: string;
-  attachments?: AttachmentNote[];
 } & Pick<RaRecord, "id">;
 
 export type Deal = {
@@ -137,7 +136,6 @@ export type DealNote = {
   text: string;
   date: string;
   sales_id: Identifier;
-  attachments?: AttachmentNote[];
 
   // This is defined for compatibility with `ContactNote`
   status?: undefined;
@@ -214,7 +212,6 @@ export interface RAFile {
   type?: string;
 }
 
-export type AttachmentNote = RAFile;
 
 export interface LabeledValue {
   value: string;

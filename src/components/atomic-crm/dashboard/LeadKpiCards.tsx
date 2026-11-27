@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useGetList } from "ra-core";
+import { useGetList, useTranslate } from "ra-core";
 import { endOfDay, isAfter, isBefore, startOfDay, startOfMonth, subDays, subMonths } from "date-fns";
 import { Card } from "prompify-crm-kit/ui/card";
 
@@ -29,7 +29,7 @@ const inRange = (value: string | undefined, from: Date, to: Date) => {
 
 /** Change between two periods, as "+12%" / "-5%" (or "new" when the previous period was empty). */
 const change = (current: number, previous: number) => {
-  if (previous === 0) return current === 0 ? "0%" : "new";
+  if (previous === 0) return current === 0 ? "0%" : "+";
   const pct = Math.round(((current - previous) / previous) * 100);
   return `${pct > 0 ? "+" : ""}${pct}%`;
 };
@@ -42,7 +42,7 @@ const Sparkline = ({ values }: { values: number[] }) => {
   const step = width / Math.max(1, values.length - 1);
   const points = values.map((v, i) => `${(i * step).toFixed(1)},${(height - 2 - (v / max) * (height - 4)).toFixed(1)}`);
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="text-orange-500" aria-hidden>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="text-highlight-strong" aria-hidden>
       <polyline points={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
@@ -54,16 +54,21 @@ const KpiCard = ({ title, value, delta, trend }: { title: string; value: number 
       <p className="text-sm text-muted-foreground">{title}</p>
       <div className="flex items-baseline gap-2 mt-1">
         <span className="text-2xl font-semibold">{value}</span>
-        <span className={delta.startsWith("-") ? "text-xs font-medium text-red-600" : "text-xs font-medium text-green-600"}>{delta}</span>
+        <span className={delta.startsWith("-") ? "text-xs font-medium text-destructive" : "text-xs font-medium text-success"}>{delta}</span>
       </div>
     </div>
     <Sparkline values={trend} />
   </Card>
 );
 
-/** New leads, qualified leads, hot leads and deals won: last 30 days compared with the 30 before. */
+/**
+ * New leads, qualified leads, hot leads and deals won: last 30 days compared with the 30 before.
+ * Which statuses count: qualifiedLeadStatuses / hotLeadStatuses / dealPipelineStatuses in
+ * root/defaultConfiguration.ts. Titles: crm.leads.kpi.* in englishCrmMessages.ts.
+ */
 export const LeadKpiCards = () => {
-  const { dealPipelineStatuses } = useConfigurationContext();
+  const { dealPipelineStatuses, qualifiedLeadStatuses, hotLeadStatuses } = useConfigurationContext();
+  const translate = useTranslate();
   const { data: contacts = [] } = useGetList<Contact>("contacts", {
     pagination: { page: 1, perPage: 5000 },
     sort: { field: "first_seen", order: "DESC" },
@@ -82,19 +87,19 @@ export const LeadKpiCards = () => {
     const previous = (c: Contact) => inRange(c.first_seen, prevFrom, prevTo);
 
     const newLeads = contacts.filter(recent);
-    const qualified = contacts.filter((c) => c.status === "warm" || c.status === "in-contract");
-    const hot = contacts.filter((c) => c.status === "hot");
+    const qualified = contacts.filter((c) => qualifiedLeadStatuses.includes(c.status));
+    const hot = contacts.filter((c) => hotLeadStatuses.includes(c.status));
     const won = deals.filter((d) => dealPipelineStatuses.includes(d.stage));
     const wonThisMonth = won.filter((d) => inRange(d.updated_at, startOfMonth(now), now));
     const wonLastMonth = won.filter((d) => inRange(d.updated_at, startOfMonth(subMonths(now, 1)), startOfMonth(now)));
 
     return [
-      { title: "New leads (30 days)", value: newLeads.length, delta: change(newLeads.length, contacts.filter(previous).length), trend: perDay(newLeads.map((c) => c.first_seen)) },
-      { title: "Qualified leads", value: qualified.length, delta: change(qualified.filter(recent).length, qualified.filter(previous).length), trend: perDay(qualified.map((c) => c.last_seen)) },
-      { title: "Hot leads", value: hot.length, delta: change(hot.filter(recent).length, hot.filter(previous).length), trend: perDay(hot.map((c) => c.last_seen)) },
-      { title: "Deals won this month", value: wonThisMonth.length, delta: change(wonThisMonth.length, wonLastMonth.length), trend: perDay(won.map((d) => d.updated_at)) },
+      { title: translate("crm.leads.kpi.new", { days: DAYS }), value: newLeads.length, delta: change(newLeads.length, contacts.filter(previous).length), trend: perDay(newLeads.map((c) => c.first_seen)) },
+      { title: translate("crm.leads.kpi.qualified"), value: qualified.length, delta: change(qualified.filter(recent).length, qualified.filter(previous).length), trend: perDay(qualified.map((c) => c.last_seen)) },
+      { title: translate("crm.leads.kpi.hot"), value: hot.length, delta: change(hot.filter(recent).length, hot.filter(previous).length), trend: perDay(hot.map((c) => c.last_seen)) },
+      { title: translate("crm.leads.kpi.won"), value: wonThisMonth.length, delta: change(wonThisMonth.length, wonLastMonth.length), trend: perDay(won.map((d) => d.updated_at)) },
     ];
-  }, [contacts, deals, dealPipelineStatuses]);
+  }, [contacts, deals, dealPipelineStatuses, qualifiedLeadStatuses, hotLeadStatuses, translate]);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">

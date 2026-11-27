@@ -25,7 +25,6 @@ import { Markdown } from "../misc/Markdown";
 import { RelativeDate } from "../misc/RelativeDate";
 import { Status } from "../misc/Status";
 import type { ContactNote, DealNote } from "../types";
-import { NoteAttachments } from "./NoteAttachments";
 import { NoteInputs } from "./NoteInputs";
 import { useGetSalesName } from "../sales/useGetSalesName";
 
@@ -208,7 +207,7 @@ export const Note = ({
                 <Markdown>{note.text}</Markdown>
               </div>
             ))}
-          {(isTruncated || (isCollapsedCompact && note.attachments)) && (
+          {isTruncated && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -222,9 +221,6 @@ export const Note = ({
             </button>
           )}
 
-          {note.attachments && !isCollapsedCompact && (
-            <NoteAttachments note={note} />
-          )}
         </div>
       )}
     </div>

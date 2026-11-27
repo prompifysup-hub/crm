@@ -24,16 +24,16 @@ export async function getActivityLog(
   salesId?: Identifier,
 ) {
   const companyFilter = {} as any;
-  if (companyId) {
+  if (companyId != null) {
     companyFilter.id = companyId;
-  } else if (salesId) {
+  } else if (salesId != null) {
     companyFilter["sales_id@in"] = `(${salesId})`;
   }
 
   const filter = {} as any;
-  if (companyId) {
+  if (companyId != null) {
     filter.company_id = companyId;
-  } else if (salesId) {
+  } else if (salesId != null) {
     filter["sales_id@in"] = `(${salesId})`;
   }
 
@@ -89,10 +89,10 @@ async function getNewContactsAndNotes(
   });
 
   const recentContactNotesFilter = {} as any;
-  if (filter.sales_id) {
+  if (filter.sales_id != null) {
     recentContactNotesFilter.sales_id = filter.sales_id;
   }
-  if (filter.company_id) {
+  if (filter.company_id != null) {
     // No company_id field in contactNote, filtering by related contacts instead.
     // This filter is only valid if a company has less than 250 contact.
     const contactIds = contacts.map((contact) => contact.id).join(",");
@@ -144,10 +144,10 @@ async function getNewDealsAndNotes(
   });
 
   const recentDealNotesFilter = {} as any;
-  if (filter.sales_id) {
+  if (filter.sales_id != null) {
     recentDealNotesFilter.sales_id = filter.sales_id;
   }
-  if (filter.company_id) {
+  if (filter.company_id != null) {
     // No company_id field in dealNote, filtering by related deals instead.
     // This filter is only valid if a deal has less than 250 notes.
     const dealIds = deals.map((deal) => deal.id).join(",");

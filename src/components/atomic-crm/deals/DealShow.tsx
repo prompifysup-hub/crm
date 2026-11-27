@@ -195,7 +195,7 @@ const DealShowContent = () => {
 const ArchivedTitle = () => {
   const translate = useTranslate();
   return (
-    <div className="bg-orange-500 px-6 py-4">
+    <div className="bg-warning px-6 py-4">
       <h3 className="text-lg font-bold text-white">
         {translate("resources.deals.archived.title")}
       </h3>

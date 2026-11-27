@@ -147,7 +147,7 @@ export const PullToRefresh = () => {
       className="fixed inset-x-0 top-0 z-50 flex justify-center pointer-events-none"
     >
       <div
-        className="-mt-12 flex size-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-md"
+        className="-mt-12 flex size-10 items-center justify-center rounded-full bg-brand-secondary text-brand-secondary-foreground shadow-md"
         style={{
           transform: `translateY(${distance}px)`,
           opacity: isRefreshing ? 1 : progress,

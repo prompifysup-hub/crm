@@ -19,7 +19,7 @@ export function ActivityLog({
     <ActivityLogContext.Provider value={context}>
       <InfiniteListBase
         resource="activity_log"
-        filter={companyId ? { company_id: companyId } : {}}
+        filter={companyId != null ? { company_id: companyId } : {}}
         sort={{ field: "date", order: "DESC" }}
         perPage={pageSize}
         disableSyncWithLocation

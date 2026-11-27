@@ -22,12 +22,10 @@ import type {
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { getActivityLog } from "../commons/activity";
-import { getCompanyAvatar } from "../commons/getCompanyAvatar";
-import { getContactAvatar } from "../commons/getContactAvatar";
 import type { CrmDataProvider } from "../types";
 import { authProvider as defaultAuthProvider } from "../prompify/authProvider";
-import generateData from "./dataGenerator";
-import type { Db } from "./dataGenerator/types";
+import generateData from "./demoData";
+import type { Db } from "./demoData";
 import { withSupabaseFilterAdapter } from "./internal/supabaseAdapter";
 
 const TASK_MARKED_AS_DONE = "TASK_MARKED_AS_DONE";
@@ -38,8 +36,9 @@ const processCompanyLogo = async (params: any) => {
   let logo = params.data.logo;
   if (params.data.logo === undefined) return params;
 
+  // No outside lookups: without an uploaded logo the company shows its initial.
   if (typeof logo !== "object" || logo === null || !logo.src) {
-    logo = await getCompanyAvatar(params.data);
+    logo = null;
   } else if (logo.rawFile instanceof File) {
     const base64Logo = await convertFileToBase64(logo);
     logo = { src: base64Logo, title: logo.title };
@@ -65,16 +64,8 @@ async function processContactAvatar(
 async function processContactAvatar(
   params: CreateParams<Contact> | UpdateParams<Contact>,
 ): Promise<CreateParams<Contact> | UpdateParams<Contact>> {
-  const { data } = params;
-  if (data.avatar?.src || !data.email_jsonb || !data.email_jsonb.length) {
-    return params;
-  }
-  const avatarUrl = await getContactAvatar(data);
-
-  // Clone the data and modify the clone
-  const newData = { ...data, avatar: { src: avatarUrl || undefined } };
-
-  return { ...params, data: newData };
+  // No outside lookups (Gravatar): a contact shows an uploaded picture or its initials.
+  return params;
 }
 
 async function fetchAndUpdateCompanyData(
@@ -119,6 +110,16 @@ export interface CreateFakeRestDataProviderOptions {
   wrapBase?: (base: DataProvider) => DataProvider;
 }
 
+/** Delete the records of `resource` whose `field` points to a deleted parent. */
+const deleteChildren = async (dataProvider: DataProvider, resource: string, field: string, parentId: Identifier) => {
+  const { data } = await dataProvider.getList(resource, {
+    filter: { [field]: parentId },
+    pagination: { page: 1, perPage: 10_000 },
+    sort: { field: "id", order: "ASC" },
+  });
+  if (data.length) await dataProvider.deleteMany(resource, { ids: data.map((r) => r.id) });
+};
+
 const processConfigLogo = async (logo: any): Promise<string> => {
   if (typeof logo === "string") return logo;
   if (logo?.rawFile instanceof File) {
@@ -127,17 +128,6 @@ const processConfigLogo = async (logo: any): Promise<string> => {
   return logo?.src ?? "";
 };
 
-const preserveAttachmentMimeType = <
-  NoteType extends { attachments?: Array<{ rawFile?: File; type?: string }> },
->(
-  note: NoteType,
-): NoteType => ({
-  ...note,
-  attachments: (note.attachments ?? []).map((attachment) => ({
-    ...attachment,
-    type: attachment.type ?? attachment.rawFile?.type,
-  })),
-});
 
 export const createDataProvider = ({
   db = generateData(),
@@ -489,12 +479,15 @@ export const createDataProvider = ({
 
           return result;
         },
-        afterDelete: async (result) => {
+        afterDelete: async (result, dataProvider) => {
           if (result.data.company_id != null) {
             await updateCompany(result.data.company_id, (company) => ({
               nb_contacts: (company.nb_contacts ?? 1) - 1,
             }));
           }
+          // A contact's notes and tasks belong to it: delete them too (no orphans).
+          await deleteChildren(dataProvider, "contact_notes", "contact_id", result.data.id);
+          await deleteChildren(dataProvider, "tasks", "contact_id", result.data.id);
 
           return result;
         },
@@ -587,6 +580,18 @@ export const createDataProvider = ({
         beforeUpdate: async (params) => {
           return await processCompanyLogo(params);
         },
+        // A company with contacts or deals cannot be deleted (they would point to nothing).
+        beforeDelete: async (params, dataProvider) => {
+          for (const resource of ["contacts", "deals"]) {
+            const { total } = await dataProvider.getList(resource, {
+              filter: { company_id: params.id },
+              pagination: { page: 1, perPage: 1 },
+              sort: { field: "id", order: "ASC" },
+            });
+            if (total) throw new Error("resources.companies.errors.in_use");
+          }
+          return params;
+        },
         afterUpdate: async (result, dataProvider) => {
           // get all contacts of the company and for each contact, update the company_name
           const { id, name } = result.data;
@@ -632,10 +637,11 @@ export const createDataProvider = ({
             },
           };
         },
-        afterDelete: async (result) => {
+        afterDelete: async (result, dataProvider) => {
           await updateCompany(result.data.company_id, (company) => ({
             nb_deals: (company.nb_deals ?? 1) - 1,
           }));
+          await deleteChildren(dataProvider, "deal_notes", "deal_id", result.data.id);
 
           return result;
         },
@@ -667,11 +673,11 @@ export const createDataProvider = ({
       } satisfies ResourceCallbacks<Tag>,
       {
         resource: "contact_notes",
-        beforeSave: async (params) => preserveAttachmentMimeType(params),
+        beforeSave: async (params) => params,
       } satisfies ResourceCallbacks<ContactNote>,
       {
         resource: "deal_notes",
-        beforeSave: async (params) => preserveAttachmentMimeType(params),
+        beforeSave: async (params) => params,
       } satisfies ResourceCallbacks<DealNote>,
     ],
   ) as CrmDataProvider;

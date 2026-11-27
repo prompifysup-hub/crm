@@ -73,12 +73,10 @@ const NoteCreateButton = ({
   const resetValues: {
     date: string;
     text: null;
-    attachments: null;
     status?: string;
   } = {
     date: getCurrentDate(),
     text: null,
-    attachments: null,
   };
 
   const handleSuccess = (data: any) => {

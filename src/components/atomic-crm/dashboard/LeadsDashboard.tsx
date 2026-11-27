@@ -7,6 +7,7 @@ import {
   useGetList,
   useListContext,
   useRecordContext,
+  useTranslate,
 } from "ra-core";
 import { Link, useNavigate } from "react-router";
 import { format, startOfDay, subDays } from "date-fns";
@@ -48,19 +49,15 @@ export const LeadsDashboard = () => (
   </ListBase>
 );
 
+/** Tab labels: crm.leads.tabs.* in englishCrmMessages.ts. Which statuses are "hot" and how recent a
+ * "new" lead is: hotLeadStatuses / newLeadDays in root/defaultConfiguration.ts. */
 const TABS = ["all", "new", "hot", "mine", "overdue"] as const;
 type Tab = (typeof TABS)[number];
-const TAB_LABELS: Record<Tab, string> = {
-  all: "All",
-  new: "New",
-  hot: "Hot",
-  mine: "Assigned to me",
-  overdue: "Overdue",
-};
 
 /** The list filter for a tab. Overdue = leads with an unfinished task past its due date. */
 const useTabFilters = () => {
   const { identity } = useGetIdentity();
+  const { hotLeadStatuses, newLeadDays } = useConfigurationContext();
   const { data: tasks = [] } = useGetList<Task>("tasks", {
     pagination: { page: 1, perPage: 5000 },
     sort: { field: "due_date", order: "ASC" },
@@ -72,19 +69,20 @@ const useTabFilters = () => {
     );
     return {
       all: {},
-      new: { "first_seen@gte": startOfDay(subDays(new Date(), 7)).toISOString() },
-      hot: { status: "hot" },
+      new: { "first_seen@gte": startOfDay(subDays(new Date(), newLeadDays)).toISOString() },
+      // A list filter value keeps the rows whose value is in the list (none when empty).
+      hot: { status: hotLeadStatuses },
       mine: identity ? { sales_id: identity.id } : {},
-      // A plain list filter: FakeRest keeps rows whose id is in the list (none when empty).
       overdue: { id: overdueIds },
     } as Record<Tab, Record<string, unknown>>;
-  }, [tasks, identity]);
+  }, [tasks, identity, hotLeadStatuses, newLeadDays]);
 };
 
 const LeadsView = () => {
   const { total, filterValues, setFilters } = useListContext<Contact>();
   const tabFilters = useTabFilters();
   const createPath = useCreatePath();
+  const translate = useTranslate();
 
   const { q, ...rest } = filterValues || {};
   const [currentTab, setCurrentTab] = useState<Tab>(
@@ -104,14 +102,14 @@ const LeadsView = () => {
     <div className="flex flex-col gap-6 mt-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold">Leads</h1>
+          <h1 className="text-2xl font-semibold">{translate("crm.leads.title")}</h1>
           {total !== undefined && <Badge variant="secondary">{total}</Badge>}
         </div>
         <div className="flex items-center gap-2">
           <ExportButton />
           <Link to={createPath({ resource: "contacts", type: "create" })} className={buttonVariants({ size: "sm" })}>
             <Plus className="size-4" />
-            Add lead
+            {translate("crm.leads.add")}
           </Link>
         </div>
       </div>
@@ -122,14 +120,14 @@ const LeadsView = () => {
         <Tabs value={currentTab} onValueChange={(value) => selectTab(String(value))}>
           <TabsList>
             {TABS.map((tab) => (
-              <TabsTrigger key={tab} value={tab}>
-                {TAB_LABELS[tab]}
+              <TabsTrigger key={tab} value={tab} className="data-active:bg-highlight data-active:text-highlight-foreground dark:data-active:bg-highlight dark:data-active:text-highlight-foreground dark:data-active:border-transparent">
+                {translate(`crm.leads.tabs.${tab}`)}
               </TabsTrigger>
             ))}
           </TabsList>
         </Tabs>
         <FilterLiveForm>
-          <SearchInput source="q" placeholder="Search leads" className="w-64" />
+          <SearchInput source="q" placeholder={translate("crm.leads.search")} className="w-64" />
         </FilterLiveForm>
       </div>
 
@@ -145,26 +143,26 @@ const LeadsView = () => {
             </>
           }
         >
-          <DataTable.Col label="Customer" source="last_name" render={(record) => <CustomerCell record={record as Contact} />} />
-          <DataTable.Col label="Company" source="company_name" className="hidden md:table-cell" />
+          <DataTable.Col label="crm.leads.columns.customer" source="last_name" render={(record) => <CustomerCell record={record as Contact} />} />
+          <DataTable.Col label="crm.leads.columns.company" source="company_name" className="hidden md:table-cell" />
           <DataTable.Col
-            label="Email"
+            label="crm.leads.columns.email"
             disableSort
             className="hidden lg:table-cell"
             render={(record) => <span className="text-muted-foreground">{record.email_jsonb?.[0]?.email ?? ""}</span>}
           />
-          <DataTable.Col label="Status" source="status" render={(record) => <StatusPill status={record.status} />} />
-          <DataTable.Col label="Manager" source="sales_id" className="hidden md:table-cell">
+          <DataTable.Col label="crm.leads.columns.status" source="status" render={(record) => <StatusPill status={record.status} />} />
+          <DataTable.Col label="crm.leads.columns.manager" source="sales_id" className="hidden md:table-cell">
             <ReferenceField<Contact, Sale> source="sales_id" reference="sales" link={false} render={({ referenceRecord }) => referenceRecord ? `${referenceRecord.first_name} ${referenceRecord.last_name}` : ""} />
           </DataTable.Col>
           <DataTable.Col
-            label="Source"
+            label="crm.leads.columns.source"
             source="source"
             className="hidden lg:table-cell"
             render={(record) => defaultLeadSources.find((s) => s.value === record.source)?.label ?? record.source ?? ""}
           />
           <DataTable.Col
-            label="Created"
+            label="crm.leads.columns.created"
             source="first_seen"
             render={(record) => (record.first_seen ? format(new Date(record.first_seen), "MMM d, yyyy") : "")}
           />
@@ -206,17 +204,18 @@ const CustomerCell = ({ record }: { record: Contact }) => (
 const RowActions = ({ record }: { record: Contact }) => {
   const navigate = useNavigate();
   const createPath = useCreatePath();
+  const translate = useTranslate();
   const context = useRecordContext<Contact>({ record });
   if (!context) return null;
   return (
     <div onClick={(event) => event.stopPropagation()}>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label="Lead actions" />}>
+        <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8" aria-label={translate("crm.leads.row_actions")} />}>
           <EllipsisVertical className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => navigate(createPath({ resource: "contacts", id: record.id, type: "show" }))}>Open</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => navigate(createPath({ resource: "contacts", id: record.id, type: "edit" }))}>Edit</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate(createPath({ resource: "contacts", id: record.id, type: "show" }))}>{translate("crm.leads.open")}</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate(createPath({ resource: "contacts", id: record.id, type: "edit" }))}>{translate("crm.leads.edit")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

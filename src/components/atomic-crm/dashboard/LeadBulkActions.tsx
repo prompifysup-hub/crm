@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useGetList, useListContext, useNotify, useRefresh, useUpdateMany } from "ra-core";
+import { useGetList, useListContext, useNotify, useRefresh, useTranslate, useUpdateMany } from "ra-core";
 import { UserCheck, CircleDot } from "lucide-react";
 import { Button } from "prompify-crm-kit/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "prompify-crm-kit/ui/dialog";
@@ -64,6 +64,7 @@ const useBulkUpdate = () => {
 export const BulkAssignButton = () => {
   const [open, setOpen] = useState(false);
   const { apply, isPending, count } = useBulkUpdate();
+  const translate = useTranslate();
   const { data: team = [] } = useGetList<Sale>("sales", {
     pagination: { page: 1, perPage: 200 },
     sort: { field: "last_name", order: "ASC" },
@@ -72,16 +73,16 @@ export const BulkAssignButton = () => {
     <>
       <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setOpen(true)}>
         <UserCheck className="size-4" />
-        Assign to
+        {translate("crm.leads.bulk.assign")}
       </Button>
       <BulkPickDialog
         open={open}
         onClose={() => setOpen(false)}
-        title={`Assign ${count} lead${count === 1 ? "" : "s"} to`}
+        title={translate("crm.leads.bulk.assign_title", { smart_count: count })}
         options={team.filter((s) => !s.disabled).map((s) => ({ value: s.id, label: `${s.first_name} ${s.last_name}` }))}
         onPick={(value) => {
           setOpen(false);
-          apply({ sales_id: value }, "Leads assigned");
+          apply({ sales_id: value }, translate("crm.leads.bulk.assigned"));
         }}
       />
     </>
@@ -93,20 +94,21 @@ export const BulkStatusButton = () => {
   const [open, setOpen] = useState(false);
   const { noteStatuses } = useConfigurationContext();
   const { apply, isPending, count } = useBulkUpdate();
+  const translate = useTranslate();
   return (
     <>
       <Button variant="ghost" size="sm" disabled={isPending} onClick={() => setOpen(true)}>
         <CircleDot className="size-4" />
-        Set status
+        {translate("crm.leads.bulk.set_status")}
       </Button>
       <BulkPickDialog
         open={open}
         onClose={() => setOpen(false)}
-        title={`Status for ${count} lead${count === 1 ? "" : "s"}`}
+        title={translate("crm.leads.bulk.status_title", { smart_count: count })}
         options={noteStatuses.map((s) => ({ value: s.value, label: s.label, color: s.color }))}
         onPick={(value) => {
           setOpen(false);
-          apply({ status: String(value) }, "Status updated");
+          apply({ status: String(value) }, translate("crm.leads.bulk.status_updated"));
         }}
       />
     </>

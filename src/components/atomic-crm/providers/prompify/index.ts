@@ -6,13 +6,13 @@
  * Prompify tables listed in SYNCED_TABLES, and every create / update / delete is written to
  * Prompify first and then applied in the browser.
  *
- * Outside Prompify (no /env-config.js) it uses Atomic CRM's generated demo data instead, so the
+ * Outside Prompify (no /env-config.js) it uses the small demo data in ../fakerest/demoData.ts instead, so the
  * template can be previewed locally.
  */
 import type { DataProvider } from "ra-core";
 import type { CrmDataProvider } from "../types";
 import { createDataProvider } from "../fakerest/dataProvider";
-import type { Db } from "../fakerest/dataGenerator/types";
+import type { Db } from "../fakerest/demoData";
 import { defaultConfiguration } from "../../root/defaultConfiguration";
 import { CURRENT_USER } from "./currentUser";
 import { isConnected, prompifyTable } from "./api";
@@ -103,13 +103,11 @@ function fillDerivedFields(
     tasks: t.tasks.map((task) => ({ ...task, sales_id: task.sales_id ?? defaultSalesId })),
     contact_notes: t.contact_notes.map((n) => ({
       ...n,
-      attachments: list(n.attachments),
       date: n.date ?? n.created_at,
       sales_id: n.sales_id ?? defaultSalesId,
     })),
     deal_notes: t.deal_notes.map((n) => ({
       ...n,
-      attachments: list(n.attachments),
       date: n.date ?? n.created_at,
       sales_id: n.sales_id ?? defaultSalesId,
     })),

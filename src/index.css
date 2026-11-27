@@ -6,78 +6,59 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Tailwind names for the theme in src/theme.css (that file holds the values; Prompify rewrites it).
+ * shadcn's own names keep their meaning: `secondary` = the neutral button fill, `accent` = the subtle
+ * hover. The brand's second colour is `brand-secondary` (header and phone bars); the brand accent is
+ * `highlight` (active tab, active menu underline, KPI trend lines) and `highlight-strong` (as text).
+ */
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--foreground));
+  --color-popover: rgb(var(--card));
+  --color-popover-foreground: rgb(var(--foreground));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-secondary: rgb(var(--muted));
+  --color-secondary-foreground: rgb(var(--foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-accent: rgb(var(--hover));
+  --color-accent-foreground: rgb(var(--hover-foreground));
+  --color-brand-secondary: rgb(var(--secondary));
+  --color-brand-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-highlight: rgb(var(--accent));
+  --color-highlight-foreground: rgb(var(--accent-foreground));
+  --color-highlight-strong: rgb(var(--accent-strong));
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-destructive: rgb(var(--destructive));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--input));
+  --color-ring: rgb(var(--ring));
+
+  --color-sidebar: rgb(var(--secondary));
+  --color-sidebar-foreground: rgb(var(--secondary-foreground));
+  --color-sidebar-primary: rgb(var(--accent));
+  --color-sidebar-primary-foreground: rgb(var(--accent-foreground));
+  --color-sidebar-accent: rgb(var(--accent));
+  --color-sidebar-accent-foreground: rgb(var(--accent-foreground));
+  --color-sidebar-border: color-mix(in srgb, rgb(var(--secondary-foreground)) 12%, rgb(var(--secondary)));
+  --color-sidebar-ring: rgb(var(--ring));
 }
 
+/* Initials avatars (contacts / companies without a picture): soft fixed tints, not theme colours. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
   --avatar-0: oklch(0.85 0.08 240);
   --avatar-1: oklch(0.88 0.1 340);
   --avatar-2: oklch(0.85 0.07 180);
@@ -91,37 +72,6 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 15%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
   --avatar-0: oklch(0.35 0.12 240);
   --avatar-1: oklch(0.38 0.14 340);
   --avatar-2: oklch(0.35 0.11 180);
@@ -180,13 +130,57 @@ input[type="time"] {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    font-size: var(--font-size-base, 16px);
+    @apply font-sans;
+  }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
+    letter-spacing: var(--letter-spacing, normal);
   }
 }
 
-body {
-  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+/*
+ * The style's look tokens applied to the package's components (prompify-crm-kit lives in
+ * node_modules, so it is restyled here, by its data-slot attributes, never edited). Unlayered, so
+ * these win over the components' Tailwind classes.
+ */
+[data-slot="button"] {
+  border-radius: var(--radius-button, var(--radius-md));
+}
+[data-slot="button"].h-9,
+[data-slot="button"].h-10 {
+  height: auto;
+  min-height: calc(1.25rem + 2 * var(--control-padding-y, 0.5rem));
+  padding-inline: var(--control-padding-x, 0.625rem);
+}
+[data-slot="button"].h-10 {
+  min-height: calc(1.5rem + 2 * var(--control-padding-y, 0.5rem));
+}
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select-trigger"] {
+  padding-inline: var(--control-padding-x, 0.625rem);
+}
+[data-slot="input"],
+[data-slot="select-trigger"] {
+  height: auto;
+  min-height: calc(1.25rem + 2 * var(--control-padding-y, 0.5rem));
+}
+[data-slot="card"]:not([data-size="sm"]) {
+  --card-spacing: calc(var(--card-padding, 1rem) * 1.5);
+}
+/* The package draws the card outline as a ring (a box-shadow); keep it as an outline so the
+   style's card shadow can be added. */
+[data-slot="card"] {
+  box-shadow: var(--shadow-card);
+  outline: 1px solid var(--color-border);
+  outline-offset: -1px;
+}
+/* Page titles and the app title in the header. */
+h1,
+h2.text-2xl {
+  font-weight: var(--heading-weight, 700);
 }
 
 /* The mobile pull-to-refresh (see layout/PullToRefresh.tsx) owns the overscroll
@@ -198,4 +192,9 @@ body {
   html {
     overscroll-behavior-y: none;
   }
+}
+
+/* The package's secondary button mixes the raw --secondary on hover; theme.css holds channels. */
+[data-slot="button"].bg-secondary:hover {
+  background-color: color-mix(in srgb, var(--color-secondary), var(--color-foreground) 5%);
 }

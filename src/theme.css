@@ -1,0 +1,96 @@
+/*
+ * THEME — the whole look of the app: colours, typography, spacing, shapes and shadows. These are
+ * the look placeholders; Prompify rewrites this file from the user's colour palette and chosen style.
+ *
+ * Screens and the prompify-crm-kit components use them through Tailwind classes (mapped in
+ * index.css): bg-background, bg-card, bg-muted, text-muted-foreground, border-border, bg-primary +
+ * text-primary-foreground, bg-brand-secondary + text-brand-secondary-foreground (the brand's second
+ * colour: header and phone bars), bg-highlight + text-highlight-foreground (the brand accent: active
+ * tab), text-highlight-strong / border-highlight-strong (accent as text or lines: active menu
+ * underline, KPI trend lines), text-success, bg-warning, text-destructive. Colours are "R G B"
+ * channels. Never write raw colours. index.css also applies the look tokens to the package's
+ * components through their data-slot attributes (buttons, inputs, cards, page titles).
+ *
+ * Default: Atomic CRM's original neutral look. The mode on first visit is THEME_MODE in
+ * src/prompify-settings.ts; the header switch changes it.
+ */
+:root {
+  /* Typography */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-size-base: 16px; /* every rem size scales with this */
+  --heading-weight: 600; /* page titles and the app title */
+  --letter-spacing: normal;
+
+  /* Spacing */
+  --card-padding: 1rem; /* cards use 1.5 x this (24px) */
+  --control-padding-x: 0.625rem; /* buttons and inputs */
+  --control-padding-y: 0.5rem; /* controls are 1.25rem + 2 x this tall (36px) */
+
+  /* Shapes */
+  --radius: 0.625rem; /* cards rounded-xl = +4px, inputs rounded-md = -2px */
+  --radius-button: 0.5rem;
+  --radius-badge: 9999px;
+}
+
+:root,
+.light {
+  color-scheme: light;
+
+  --background: 255 255 255;
+  --foreground: 10 10 10;
+  --card: 255 255 255;
+  --muted: 245 245 245;
+  --muted-foreground: 115 115 115;
+  --border: 229 229 229;
+  --input: 229 229 229;
+  --hover: 245 245 245;
+  --hover-foreground: 23 23 23;
+
+  --primary: 23 23 23; /* main buttons, links, focus */
+  --primary-foreground: 250 250 250;
+  --ring: 161 161 161;
+  --secondary: 245 245 245; /* the header and phone bars */
+  --secondary-foreground: 23 23 23;
+  --accent: 255 255 255; /* active tab */
+  --accent-foreground: 10 10 10;
+  --accent-strong: 23 23 23; /* active menu underline, KPI trend lines */
+
+  --success: 22 163 74;
+  --warning: 234 88 12;
+  --destructive: 231 0 11;
+  --destructive-foreground: 255 255 255;
+
+  --shadow-card: none;
+  --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: 10 10 10;
+  --foreground: 250 250 250;
+  --card: 23 23 23;
+  --muted: 38 38 38;
+  --muted-foreground: 161 161 161;
+  --border: 46 46 46;
+  --input: 46 46 46;
+  --hover: 38 38 38;
+  --hover-foreground: 250 250 250;
+
+  --primary: 229 229 229;
+  --primary-foreground: 23 23 23;
+  --ring: 115 115 115;
+  --secondary: 38 38 38;
+  --secondary-foreground: 250 250 250;
+  --accent: 64 64 64;
+  --accent-foreground: 250 250 250;
+  --accent-strong: 229 229 229;
+
+  --success: 74 222 128;
+  --warning: 234 88 12;
+  --destructive: 255 100 103;
+  --destructive-foreground: 255 255 255;
+
+  --shadow-card: none;
+  --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.5);
+}

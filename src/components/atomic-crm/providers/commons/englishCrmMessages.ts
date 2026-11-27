@@ -1,8 +1,16 @@
+/**
+ * All of the CRM's English wording (screens, buttons, messages). Change wording here, not in the
+ * screens: e.g. "Clients" instead of "Contacts" = resources.contacts.name. ra-core's own texts (Save,
+ * Delete, paging…) come from ra-language-english and can be overridden under `ra`.
+ */
 export const englishCrmMessages = {
   resources: {
     companies: {
       name: "Company |||| Companies",
       forcedCaseName: "Company",
+      errors: {
+        in_use: "This company still has contacts or deals. Move or delete them first.",
+      },
       fields: {
         name: "Company name",
         website: "Website",
@@ -26,9 +34,6 @@ export const englishCrmMessages = {
       empty: {
         description: "It seems your company list is empty.",
         title: "No companies found",
-      },
-      import: {
-        title: "Import companies",
       },
       field_categories: {
         contact: "Contact details",
@@ -89,7 +94,6 @@ export const englishCrmMessages = {
       action: {
         add: "Add contact",
         add_first: "Add your first contact",
-        create: "Create contact",
         edit: "Edit contact",
         export_vcard: "Export to vCard",
         new: "New Contact",
@@ -112,9 +116,6 @@ export const englishCrmMessages = {
         description: "It seems your contact list is empty.",
         title: "No contacts found",
       },
-      import: {
-        title: "Import contacts",
-      },
       inputs: {
         genders: {
           male: "He/Him",
@@ -136,34 +137,13 @@ export const englishCrmMessages = {
       bulk_tag: {
         action: "Tag",
         back: "Back to tags",
-        create_description:
-          "Create a new tag and apply it to the selected contacts.",
-        description:
-          "Choose an existing tag or create a new one for the selected contacts.",
+        create_description: "Create a new tag and apply it to the selected contacts.",
+        description: "Choose an existing tag or create a new one for the selected contacts.",
         empty: "No tags yet. Create one to tag the selected contacts.",
         error: "Failed to add tag to contacts",
-        removed:
-          "Tag removed from %{smart_count} contact |||| Tag removed from %{smart_count} contacts",
-        success:
-          "Tag added to %{smart_count} contact |||| Tag added to %{smart_count} contacts",
+        removed: "Tag removed from %{smart_count} contact |||| Tag removed from %{smart_count} contacts",
+        success: "Tag added to %{smart_count} contact |||| Tag added to %{smart_count} contacts",
         title: "Add tag to contacts",
-      },
-      merge: {
-        action: "Merge with another contact",
-        confirm: "Merge Contacts",
-        current_contact: "Current Contact (will be deleted)",
-        description: "Merge this contact with another one.",
-        error: "Failed to merge contacts",
-        merging: "Merging...",
-        no_additional_data: "No additional data to merge",
-        select_target: "Please select a contact to merge with",
-        success: "Contacts merged successfully",
-        target_contact: "Target Contact (will be kept)",
-        title: "Merge Contact",
-        warning_description:
-          "All data will be transferred to the second contact. This action cannot be undone.",
-        warning_title: "Warning: Destructive Operation",
-        what_will_be_merged: "What will be merged:",
       },
       filters: {
         before_last_month: "Before last month",
@@ -175,12 +155,6 @@ export const englishCrmMessages = {
         today: "Today",
         tags: "Tags",
         tasks: "Tasks",
-      },
-      hot: {
-        empty_change_status:
-          'Change the status of a contact by adding a note to that contact and clicking on "show options".',
-        empty_hint: 'Contacts with a "hot" status will appear here.',
-        title: "Hot Contacts",
       },
     },
     deals: {
@@ -228,9 +202,6 @@ export const englishCrmMessages = {
         description: "It seems your deal list is empty.",
         title: "No deals found",
       },
-      import: {
-        title: "Import deals",
-      },
       invalid_date: "Invalid date",
       no_closing_date: "No closing date",
     },
@@ -240,7 +211,6 @@ export const englishCrmMessages = {
       fields: {
         status: "Status",
         date: "Date",
-        attachments: "Attachments",
         contact_id: "Contact",
         deal_id: "Deal",
       },
@@ -273,14 +243,11 @@ export const englishCrmMessages = {
       added: "Note added",
       inputs: {
         add_note: "Add a note",
-        options_hint: "(attach files, or change details)",
+        options_hint: "(change status or date)",
         show_options: "Show options",
       },
-      actions: {
-        attach_document: "Attach document",
-      },
       validation: {
-        note_or_attachment_required: "A note or an attachment is required",
+        note_required: "Write a note first",
       },
     },
     sales: {
@@ -293,21 +260,6 @@ export const englishCrmMessages = {
         secondary_emails: "Secondary emails",
         administrator: "Admin",
         disabled: "Disabled",
-      },
-      create: {
-        error: "An error occurred while creating the user.",
-        success:
-          "User created. They will soon receive an email to set their password.",
-        title: "Create a new user",
-      },
-      edit: {
-        error: "An error occurred. Please try again.",
-        record_not_found: "Record not found",
-        success: "User updated successfully",
-        title: "Edit %{name}",
-      },
-      action: {
-        new: "New user",
       },
     },
     tasks: {
@@ -370,48 +322,20 @@ export const englishCrmMessages = {
     },
   },
   crm: {
-    action: {
-      reset_password: "Reset Password",
-    },
-    auth: {
-      first_name: "First name",
-      last_name: "Last name",
-      confirm_password: "Confirm password",
-      confirmation_required:
-        "Please follow the link we just sent you by email to confirm your account.",
-      recovery_email_sent:
-        "If you're a registered user, you should receive a password recovery email shortly.",
-      sign_in_failed: "Failed to log in.",
-      sign_in_google_workspace: "Sign in with Google Workplace",
-      signup: {
-        create_account: "Create account",
-        create_first_user:
-          "Create the first user account to complete the setup.",
-        creating: "Creating...",
-        initial_user_created: "Initial user successfully created",
-      },
-      welcome_title: "Welcome to Atomic CRM",
-    },
     common: {
       account_manager: "Account manager",
       activity: "Activity",
-      added: "added",
       details: "Details",
       last_activity_with_date: "last activity %{date}",
       load_more: "Load more",
-      misc: "Misc",
       past: "Past",
       read_more: "Read more",
       retry: "Retry",
       show_less: "Show less",
-      copied: "Copied!",
       copy: "Copy",
       loading: "Loading...",
       me: "Me",
       task_count: "%{smart_count} task |||| %{smart_count} tasks",
-    },
-    changelog: {
-      title: "Changelog",
     },
     activity: {
       added_company: "%{name} added company",
@@ -429,58 +353,12 @@ export const englishCrmMessages = {
       load_more: "Load more activity",
     },
     dashboard: {
-      deals_chart: "Upcoming Deal Revenue",
-      deals_pipeline: "Deals Pipeline",
       latest_activity: "Latest Activity",
       latest_activity_error: "Error loading latest activity",
-      latest_notes: "My Latest Notes",
-      latest_notes_added_ago: "added %{timeAgo}",
       stepper: {
-        install: "Install Atomic CRM",
+        install: "Set up your CRM",
         progress: "%{step}/3 done",
         whats_next: "What's next?",
-      },
-      upcoming_tasks: "Upcoming Tasks",
-    },
-    data_import: {
-      button: "Import CSV",
-      complete:
-        "Import complete. Imported %{importCount} records, with %{errorCount} errors",
-      csv_file: "CSV File",
-      error:
-        "Failed to import this file, please make sure you provided a valid CSV file.",
-      in_progress: "Import in progress…",
-      progress:
-        "Imported %{importCount} / %{rowCount} records, with %{errorCount} errors.",
-      remaining_time: "Estimated remaining time:",
-      resource: "Resource",
-      sample_download: "Download CSV sample",
-      sample_hint: "Here is a sample CSV file you can use as a template",
-      start: "Start import",
-      stop: "Stop import",
-      stopped:
-        "Import stopped. Imported %{importCount} records, with %{errorCount} errors",
-      title: "Import data",
-    },
-    header: {
-      import_data: "Import from JSON",
-    },
-    search: {
-      title: "Search",
-      placeholder: "Search contacts, companies, deals, tasks and notes...",
-      hint: "Type at least %{min} characters to search",
-      recent_contacts: "Recently viewed",
-      empty: "No result found",
-      error: "Search is unavailable right now. Please try again.",
-      untitled_result: "(no title)",
-      show_more: "Show more",
-      groups: {
-        contacts: "Contacts",
-        companies: "Companies",
-        deals: "Deals",
-        tasks: "Tasks",
-        contact_notes: "Contact notes",
-        deal_notes: "Deal notes",
       },
     },
     image_editor: {
@@ -490,119 +368,50 @@ export const englishCrmMessages = {
       title: "Upload and resize image",
       update_image: "Update Image",
     },
-    import: {
-      action: {
-        download_error_report: "Download the error report",
-        import: "Import",
-        import_another: "Import another file",
-      },
-      error: {
-        unable: "Unable to import this file.",
-      },
-      idle: {
-        description_1:
-          "You can import sales, companies, contacts, companies, notes, and tasks.",
-        description_2:
-          "Data must be in a JSON file matching the following sample:",
-      },
-      status: {
-        all_success: "All records were imported successfully.",
-        complete: "Import complete.",
-        failed: "Failed",
-        imported: "Imported",
-        in_progress:
-          "Import in progress, please don't navigate away from this page.",
-        some_failed: "Some records were not imported.",
-        table_caption: "Import status",
-      },
-      title: "Import from JSON",
-    },
-    settings: {
-      about: "About",
-      companies: {
-        sectors: "Sectors",
-      },
-      dark_mode_logo: "Dark Mode Logo",
-      deals: {
-        categories: "Categories",
-        currency: "Currency",
-        pipeline_help:
-          "Select which deal stages should count as pipeline deals.",
-        pipeline_statuses: "Pipeline Statuses",
-        stages: "Stages",
-      },
-      light_mode_logo: "Light Mode Logo",
-      notes: {
-        statuses: "Statuses",
-      },
-      reset_defaults: "Reset to Defaults",
-      save_error: "Failed to save configuration",
-      saved: "Configuration saved successfully",
-      saving: "Saving...",
-      tasks: {
-        types: "Types",
-      },
-      preferences: "Preferences",
-      title: "Settings",
-      app_title: "App Title",
-      sections: {
-        branding: "Branding",
-      },
-      validation: {
-        duplicate: "Duplicate %{display_name}: %{items}",
-        in_use:
-          "Cannot remove %{display_name} that are still used by deals: %{items}",
-        validating: "Validating\u2026",
-        entities: {
-          categories: "categories",
-          stages: "stages",
-        },
-      },
-    },
-    theme: {
-      dark: "Dark",
-      label: "Theme",
-      light: "Light",
-      system: "System",
-    },
-    language: "Language",
     navigation: {
       label: "CRM navigation",
-    },
-    profile: {
-      add_secondary_email: "Add an email",
-      email_taken: "%{email} is already used by another user",
-      no_secondary_emails: "None",
-      secondary_email_invalid: "%{email} is not a valid email address",
-      secondary_email_is_primary: "%{email} is already your main address",
-      secondary_email_taken: "%{email} is already used by another user",
-      too_many_secondary_emails:
-        "You cannot add more than 10 secondary email addresses",
-      secondary_emails_help:
-        "Other addresses you send emails from. Leave one empty to remove it.",
-      inbound: {
-        description:
-          "You can start sending emails to your server's inbound email address, e.g. by adding it to the %{field} field. Atomic CRM will process the emails and add notes to the corresponding contacts.",
-        title: "Inbound email",
-      },
-      mcp: {
-        title: "MCP Server",
-        description:
-          "Use this URL to connect your AI assistant to your CRM data via the Model Context Protocol (MCP).",
-      },
-      password: {
-        change: "Change password",
-      },
-      password_reset_sent:
-        "A reset password email has been sent to your email address",
-      record_not_found: "Record not found",
-      title: "Profile",
-      updated: "Your profile has been updated",
-      update_error: "An error occurred. Please try again",
     },
     validation: {
       invalid_url: "Must be a valid URL",
       invalid_linkedin_url: "URL must be from linkedin.com",
+    },
+    leads: {
+      title: "Leads",
+      add: "Add lead",
+      search: "Search leads",
+      tabs: {
+        all: "All",
+        new: "New",
+        hot: "Hot",
+        mine: "Assigned to me",
+        overdue: "Overdue",
+      },
+      columns: {
+        customer: "Customer",
+        company: "Company",
+        email: "Email",
+        status: "Status",
+        manager: "Manager",
+        source: "Source",
+        created: "Created",
+      },
+      row_actions: "Lead actions",
+      open: "Open",
+      edit: "Edit",
+      kpi: {
+        new: "New leads (%{days} days)",
+        qualified: "Qualified leads",
+        hot: "Hot leads",
+        won: "Deals won this month",
+      },
+      bulk: {
+        set_status: "Set status",
+        assign: "Assign to",
+        status_title: "Status for %{smart_count} lead |||| Status for %{smart_count} leads",
+        assign_title: "Assign %{smart_count} lead to |||| Assign %{smart_count} leads to",
+        status_updated: "Status updated",
+        assigned: "Leads assigned",
+      },
     },
   },
 } as const;

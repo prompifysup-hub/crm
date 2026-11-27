@@ -2,8 +2,8 @@ import type { ConfigurationContextValue } from "./ConfigurationContext";
 // Import the logos as module assets so Vite resolves their URL relative to the
 // JS chunk (import.meta.url), not the current route. A plain "./logos/..." path
 // breaks on nested routes like /oauth/consent and under a deployment sub-path.
-import darkModeLogo from "./logos/logo_atomic_crm_dark.svg";
-import lightModeLogo from "./logos/logo_atomic_crm_light.svg";
+import darkModeLogo from "./logos/logo_dark.svg";
+import lightModeLogo from "./logos/logo_light.svg";
 
 export const defaultDarkModeLogo = darkModeLogo;
 export const defaultLightModeLogo = lightModeLogo;
@@ -22,7 +22,7 @@ export const defaultLeadSources = [
   { value: "other", label: "Other" },
 ];
 
-export const defaultTitle = "Atomic CRM";
+export const defaultTitle = "CRM";
 
 export const defaultCompanySectors = [
   { value: "communication-services", label: "Communication Services" },
@@ -47,7 +47,13 @@ export const defaultDealStages = [
   { value: "delayed", label: "Delayed" },
 ];
 
+/** Deal stages that count as won ("Deals won this month" on the leads page). */
 export const defaultDealPipelineStatuses = ["won"];
+
+/** Leads page: which note statuses count as qualified / hot, and how recent a "New" lead is. */
+export const defaultQualifiedLeadStatuses = ["warm", "in-contract"];
+export const defaultHotLeadStatuses = ["hot"];
+export const defaultNewLeadDays = 7;
 
 export const defaultDealCategories = [
   { value: "other", label: "Other" },
@@ -83,6 +89,9 @@ export const defaultConfiguration: ConfigurationContextValue = {
   dealPipelineStatuses: defaultDealPipelineStatuses,
   dealStages: defaultDealStages,
   noteStatuses: defaultNoteStatuses,
+  qualifiedLeadStatuses: defaultQualifiedLeadStatuses,
+  hotLeadStatuses: defaultHotLeadStatuses,
+  newLeadDays: defaultNewLeadDays,
   taskTypes: defaultTaskTypes,
   title: defaultTitle,
   darkModeLogo: defaultDarkModeLogo,

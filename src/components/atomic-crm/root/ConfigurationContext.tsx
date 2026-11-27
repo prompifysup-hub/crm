@@ -13,6 +13,12 @@ export interface ConfigurationContextValue {
   dealPipelineStatuses: string[];
   dealStages: DealStage[];
   noteStatuses: NoteStatus[];
+  /** note status values counted as "Qualified leads" */
+  qualifiedLeadStatuses: string[];
+  /** note status values shown on the "Hot" tab and counted as "Hot leads" */
+  hotLeadStatuses: string[];
+  /** a lead is "New" when first seen in the last n days */
+  newLeadDays: number;
   taskTypes: LabeledValue[];
   title: string;
   darkModeLogo: string;

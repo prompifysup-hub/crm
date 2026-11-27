@@ -18,7 +18,6 @@ import { MobileBackButton } from "../misc/MobileBackButton";
 import { RelativeDate } from "../misc/RelativeDate";
 import { Status } from "../misc/Status";
 import type { ContactNote } from "../types";
-import { NoteAttachments } from "./NoteAttachments";
 import { NoteEditSheet } from "./NoteEditSheet";
 import { useGetSalesName } from "../sales/useGetSalesName";
 
@@ -99,12 +98,6 @@ export const NoteShowPage = () => {
         </div>
 
         {note.text && <Markdown className="text-sm">{note.text}</Markdown>}
-
-        {note.attachments && (
-          <div className="mt-4">
-            <NoteAttachments note={note} />
-          </div>
-        )}
       </MobileContent>
     </>
   );

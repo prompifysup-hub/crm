@@ -4,7 +4,6 @@ import { Skeleton } from "prompify-crm-kit/ui/skeleton";
 import type { Contact, ContactNote } from "../types";
 import { DashboardActivityLog } from "./DashboardActivityLog";
 import { DashboardStepper } from "./DashboardStepper";
-import { Welcome } from "./Welcome";
 import MobileHeader from "../layout/MobileHeader";
 import { MobileContent } from "../layout/MobileContent";
 import { useConfigurationContext } from "../root/ConfigurationContext";
@@ -14,7 +13,7 @@ const Wrapper = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
       <MobileHeader>
-        <div className="flex items-center gap-2 text-secondary-foreground no-underline py-3">
+        <div className="flex items-center gap-2 text-brand-secondary-foreground no-underline py-3">
           <img
             className="[.light_&]:hidden h-6"
             src={darkModeLogo}
@@ -82,7 +81,6 @@ export const MobileDashboard = () => {
   return (
     <Wrapper>
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-1">
-        {import.meta.env.VITE_IS_DEMO === "true" ? <Welcome /> : null}
         <DashboardActivityLog />
       </div>
     </Wrapper>

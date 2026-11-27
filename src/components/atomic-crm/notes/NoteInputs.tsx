@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { required, useGetOne, useTranslate } from "ra-core";
 import { TextInput } from "prompify-crm-kit/admin/text-input";
-import { FileInput } from "prompify-crm-kit/admin/file-input";
 import { SelectInput } from "prompify-crm-kit/admin/select-input";
 import { DateTimeInput } from "prompify-crm-kit/admin/date-time-input";
 import { Button } from "prompify-crm-kit/ui/button";
@@ -12,11 +11,10 @@ import type { ContactNote, DealNote } from "../types";
 import { Status } from "../misc/Status";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { getCurrentDate } from "./utils";
-import { AttachmentField } from "./AttachmentField";
 import { foreignKeyMapping } from "./foreignKeyMapping";
 import { AutocompleteInput, ReferenceInput } from "prompify-crm-kit/admin";
 import { contactOptionText } from "../misc/ContactOption";
-import { validateNoteOrAttachmentRequired } from "./noteModel";
+import { validateNoteRequired } from "./noteModel";
 
 export const NoteInputs = ({
   defaultStatus,
@@ -107,7 +105,7 @@ export const NoteInputs = ({
         )}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        validate={validateNoteOrAttachmentRequired}
+        validate={validateNoteRequired}
       />
 
       {selectReference && reference && (
@@ -179,13 +177,6 @@ export const NoteInputs = ({
             defaultValue={getCurrentDate()}
           />
         </div>
-        <FileInput
-          source="attachments"
-          label="resources.notes.fields.attachments"
-          multiple
-        >
-          <AttachmentField source="src" title="title" target="_blank" />
-        </FileInput>
       </div>
     </div>
   );
