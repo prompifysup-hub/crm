@@ -159,8 +159,17 @@ async function build(): Promise<CrmDataProvider> {
   if (!isConnected()) {
     return createDataProvider({ silent: true });
   }
+  let db: Awaited<ReturnType<typeof loadDb>>;
+  try {
+    db = await loadDb();
+  } catch (error) {
+    // The app must always open: if Prompify's tables cannot be loaded (not set up yet, network,
+    // expired token), use the demo data for this visit and keep changes in the browser only.
+    console.warn("[crm] Prompify data could not be loaded, showing demo data instead:", error);
+    return createDataProvider({ silent: true });
+  }
   return createDataProvider({
-    db: await loadDb(),
+    db,
     latency: 0,
     silent: true,
     wrapBase: withPrompifySync,
