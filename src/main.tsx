@@ -1,3 +1,5 @@
+// Lets the Prompify builder show a picture of this app in the project list; inert elsewhere.
+import './prompify-preview';
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
