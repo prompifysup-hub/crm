@@ -1,10 +1,26 @@
 /*
  * Prompify preview picture: lets the Prompify builder show a picture of this app on its project
- * tile. It only answers the builder's preview frame, so it does nothing in the deployed app.
+ * tile, and tell when the page shows nothing at all (so the AI can fix it). It only answers the
+ * builder's preview frame, so it does nothing in the deployed app.
  */
 const LIBRARY: string = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm';
 
 if (typeof window !== 'undefined' && window.parent !== window) {
+  // The last few errors on this page, so a blank page can be reported with its cause.
+  const errors: string[] = [];
+  const remember = (text: string) => errors.push(text.slice(0, 300)) > 5 && errors.shift();
+  window.addEventListener('error', (event) => remember(String(event.message)));
+  window.addEventListener('unhandledrejection', (event) => remember(String(event.reason)));
+
+  // Nothing on screen: no text and no image, icon or canvas of real size (Vite's overlay is reported on its own).
+  const isBlank = () =>
+    !document.querySelector('vite-error-overlay') &&
+    !(document.body.innerText || '').trim() &&
+    ![...document.querySelectorAll('img, svg, canvas, video')].some((element) => {
+      const box = element.getBoundingClientRect();
+      return box.width > 40 && box.height > 40;
+    });
+
   window.addEventListener('message', async (event: MessageEvent) => {
     const request = event.data as { type?: string; id?: string } | null;
 
@@ -19,6 +35,11 @@ if (typeof window !== 'undefined' && window.parent !== window) {
 
     if (width < 320 || height < 200) {
       reply({ error: 'hidden' });
+      return;
+    }
+
+    if (isBlank()) {
+      reply({ error: 'blank', blank: 'true', errors: errors.join('\n') });
       return;
     }
 
